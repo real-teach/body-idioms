@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Idioms — Body Parts</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#f5f4f9;
+--card:#fff;
+--ink:#302d40;
+--muted:#89869a;
+--purple:#7664bd;
+--purple-light:#eeeafd;
+--pink:#f5e8f0;
+--green:#e3f4e9;
+--green-text:#32734b;
+--red:#ffebed;
+--red-text:#b24c5a;
+--border:#e9e6f0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{
+background:linear-gradient(130deg,#6253a4,#a18bc9);
+color:white;text-align:center;padding:35px 16px
+}
+header h1{font-size:30px;margin:0}
+header p{margin:10px 0 0;opacity:.9}
+.container{max-width:1000px;margin:auto;padding:20px 14px 50px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:5px 0 15px}
+nav button{
+border:0;background:white;color:var(--ink);border-radius:11px;
+padding:11px 15px;font-weight:700;white-space:nowrap;cursor:pointer
+}
+nav button.active{background:var(--purple);color:white}
+.panel{display:none}
+.panel.active{display:block}
+h2{font-size:23px;margin:20px 0 8px}
+h3{margin:8px 0}
+.desc{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+.box{background:white;border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:16px}
+.btn{
+border:0;border-radius:11px;padding:11px 16px;
+background:var(--purple);color:white;font-weight:700;cursor:pointer
+}
+.btn.light{background:var(--purple-light);color:var(--purple)}
+.btn.gray{background:#efedf3;color:#5e596b}
+.btn.green{background:#4b9167}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.counter{text-align:center;color:var(--muted);font-size:13px;margin:8px}
+.progress{height:7px;background:#ece9f2;border-radius:9px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:var(--purple);transition:.3s}
+.flashcard{
+min-height:270px;display:flex;flex-direction:column;justify-content:center;
+align-items:center;text-align:center;cursor:pointer;padding:15px
+}
+.flash-idiom{font-size:clamp(25px,5vw,39px);font-weight:800;line-height:1.3}
+.flash-meaning{font-size:19px;margin-top:16px;line-height:1.5}
+.flash-example{font-size:16px;line-height:1.7;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);width:100%}
+.flash-example .translation{color:var(--muted);font-size:14px}
+.hint{font-size:12px;color:var(--muted);margin-top:20px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px}
+.option{
+border:1px solid var(--border);background:white;border-radius:12px;
+padding:14px;text-align:left;cursor:pointer;font:inherit;line-height:1.45
+}
+.option:hover{border-color:var(--purple)}
+.option.correct{background:var(--green);border-color:#9bd0aa;color:var(--green-text)}
+.option.wrong{background:var(--red);border-color:#e4a0aa;color:var(--red-text)}
+.feedback{padding:12px;border-radius:11px;text-align:center;margin-top:14px;font-weight:700}
+.feedback.good{background:var(--green);color:var(--green-text)}
+.feedback.bad{background:var(--red);color:var(--red-text)}
+.question{font-size:20px;font-weight:700;line-height:1.5;text-align:center;margin:20px 0}
+input,textarea,select{
+font:inherit;border:1px solid var(--border);border-radius:10px;
+padding:11px;background:white;color:var(--ink);width:100%
+}
+textarea{min-height:90px;resize:vertical}
+.input-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.input-row input{flex:1;min-width:180px}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-item{
+border:1px solid var(--border);background:#fff;border-radius:11px;
+padding:12px;text-align:left;cursor:pointer;line-height:1.4
+}
+.match-item.selected{background:var(--purple-light);border-color:var(--purple)}
+.match-item.done{background:var(--green);border-color:#a6d5b3;color:var(--green-text)}
+.wordbank{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.wordbank span{background:var(--purple-light);color:var(--purple);padding:6px 10px;border-radius:8px;font-size:13px}
+.task-card{background:#faf9fc;border:1px solid var(--border);padding:15px;border-radius:13px;margin:12px 0;line-height:1.7}
+.task-card strong{color:var(--purple)}
+.task-number{font-size:12px;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.result{text-align:center;font-size:20px;font-weight:800;margin:15px}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px;line-height:1.8}
+@media(max-width:600px){
+header h1{font-size:24px}
+.box{padding:15px}
+.match-grid{grid-template-columns:1fr}
+.flashcard{min-height:230px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<h1>Idioms with Body Parts</h1>
+<p>23 English idioms · Vocabulary trainer · B1–B2</p>
+</header>
+
+<div class="container">
+
+<nav>
+<button class="active" onclick="showPanel('part1',this)">01 · Cards</button>
+<button onclick="showPanel('task1',this)">02 · Practice</button>
+<button onclick="showPanel('part2',this)">03 · Cards</button>
+<button onclick="showPanel('task2',this)">04 · Practice</button>
+<button onclick="showPanel('extra',this)">05 · B1–B2 Tasks</button>
+</nav>
+
+<!-- FIRST PARTY -->
+<section id="part1" class="panel active">
+<h2>Part 1 — Learn the idioms</h2>
+<p class="desc">Первая партия: 11 идиом. Нажми на карточку, чтобы увидеть перевод и пример. Постарайся сначала догадаться о значении самостоятельно.</p>
+<div class="box">
+<div class="counter" id="counter1"></div>
+<div class="progress"><div id="progress1"></div></div>
+<div class="flashcard" onclick="flip(1)">
+<div class="flash-idiom" id="idiom1"></div>
+<div class="flash-meaning" id="meaning1" style="display:none"></div>
+<div class="flash-example" id="example1" style="display:none"></div>
+<div class="hint" id="hint1">CLICK TO REVEAL</div>
+</div>
+<div class="toolbar">
+<button class="btn gray" onclick="moveCard(1,-1)">← Previous</button>
+<button class="btn light" onclick="flip(1)">Show / Hide</button>
+<button class="btn" onclick="moveCard(1,1)">Next →</button>
+</div>
+</div>
+</section>
+
+<!-- FIRST TASK -->
+<section id="task1" class="panel">
+<h2>Practice 1 — Remember the idioms</h2>
+<p class="desc">Выбери идиому, которая соответствует значению. Вопросы охватывают первую партию карточек.</p>
+<div class="box">
+<div class="counter" id="q1counter"></div>
+<div class="question" id="q1question"></div>
+<div class="options" id="q1options"></div>
+<div id="q1feedback"></div>
+<div class="toolbar">
+<button class="btn" onclick="nextQuestion(1)">Next question →</button>
+<button class="btn light" onclick="restartQuiz(1)">Restart</button>
+</div>
+</div>
+</section>
+
+<!-- SECOND PARTY -->
+<section id="part2" class="panel">
+<h2>Part 2 — Learn the idioms</h2>
+<p class="desc">Вторая партия: ещё 12 идиом. Обращай внимание на контекст: некоторые выражения имеют переносное значение, которое невозможно понять дословно.</p>
+<div class="box">
+<div class="counter" id="counter2"></div>
+<div class="progress"><div id="progress2"></div></div>
+<div class="flashcard" onclick="flip(2)">
+<div class="flash-idiom" id="idiom2"></div>
+<div class="flash-meaning" id="meaning2" style="display:none"></div>
+<div class="flash-example" id="example2" style="display:none"></div>
+<div class="hint" id="hint2">CLICK TO REVEAL</div>
+</div>
+<div class="toolbar">
+<button class="btn gray" onclick="moveCard(2,-1)">← Previous</button>
+<button class="btn light" onclick="flip(2)">Show / Hide</button>
+<button class="btn" onclick="moveCard(2,1)">Next →</button>
+</div>
+</div>
+</section>
+
+<!-- SECOND TASK -->
+<section id="task2" class="panel">
+<h2>Practice 2 — Match the meanings</h2>
+<p class="desc">Соедини идиому с правильным значением. Сначала нажми на идиому слева, затем на её значение справа.</p>
+<div class="box">
+<div class="match-grid">
+<div class="match-col" id="matchLeft"></div>
+<div class="match-col" id="matchRight"></div>
+</div>
+<div id="matchFeedback"></div>
+<div class="toolbar">
+<button class="btn light" onclick="initMatching()">Shuffle / Restart</button>
+</div>
+</div>
+</section>
+
+<!-- FIVE EXTRA TASKS -->
+<section id="extra" class="panel">
+<h2>Extra Practice — B1–B2</h2>
+<p class="desc">Пять разных типов заданий. Здесь нужно не просто помнить перевод, а понимать идиомы и уметь использовать их в речи.</p>
+
+<!-- TASK A -->
+<div class="box">
+<div class="task-number">Task 1 · Choose the right idiom</div>
+<h3>Which idiom fits the situation?</h3>
+<p class="small">Выбери идиому, которая лучше всего подходит к описанной ситуации.</p>
+<div id="extra1"></div>
+<button class="btn" onclick="checkExtra1()">Check answers</button>
+<div id="extra1feedback"></div>
+</div>
+
+<!-- TASK B -->
+<div class="box">
+<div class="task-number">Task 2 · Fill in the gaps</div>
+<h3>Complete the sentences</h3>
+<p class="small">Вставь подходящую идиому. Используй банк слов. Каждая идиома используется один раз.</p>
+<div class="wordbank" id="gapBank"></div>
+<div id="gapTasks"></div>
+<button class="btn" onclick="checkGaps()">Check answers</button>
+<div id="gapFeedback"></div>
+</div>
+
+<!-- TASK C -->
+<div class="box">
+<div class="task-number">Task 3 · Match the situations</div>
+<h3>Who would say this?</h3>
+<p class="small">Сопоставь ситуацию с идиомой. Выбирай по смыслу.</p>
+<div id="extra3"></div>
+<button class="btn" onclick="checkExtra3()">Check answers</button>
+<div id="extra3feedback"></div>
+</div>
+
+<!-- TASK D -->
+<div class="box">
+<div class="task-number">Task 4 · Correct the mistakes</div>
+<h3>Find and correct the mistake</h3>
+<p class="small">В каждом предложении идиома использована неправильно. Перепиши предложение, исправив ошибку. В качестве проверки выбери правильный вариант из списка.</p>
+<div id="correctionTasks"></div>
+<button class="btn" onclick="checkCorrections()">Check answers</button>
+<div id="correctionFeedback"></div>
+</div>
+
+<!-- TASK E -->
+<div class="box">
+<div class="task-number">Task 5 · Make it personal</div>
+<h3>Use the idioms in your own sentences</h3>
+<p class="small">Напиши собственные предложения. Старайся использовать идиомы в естественном контексте. Это задание открытого типа: автоматической проверки здесь нет.</p>
+<div id="writingTasks"></div>
+<button class="btn light" onclick="saveWriting()">Save my sentences</button>
+<div id="writingFeedback"></div>
+</div>
+
+</section>
+
+</div>
+
+<footer>
+<strong>Created by @moonlyc ✦</strong><br>
+Instagram: @moonlyc<br>
+Telegram: @moonlyc
+</footer>
+
+<script>
+const first = [
+{
+i:"Pick someone's brain",
+m:"Расспросить кого-то, воспользоваться чьими-то знаниями или опытом.",
+e:"Could I pick your brain about the best way to prepare for the interview?",
+t:"Можно я расспрошу тебя о том, как лучше подготовиться к собеседованию?"
+},
+{
+i:"Have your head in the clouds",
+m:"Витать в облаках; быть рассеянным, мечтать вместо того, чтобы замечать происходящее.",
+e:"He's always got his head in the clouds and never pays attention in class.",
+t:"Он постоянно витает в облаках и никогда не слушает на уроках."
+},
+{
+i:"On the tip of my tongue",
+m:"Вериться на кончике языка; почти вспомнить слово или имя.",
+e:"Her name is on the tip of my tongue, but I just can't remember it.",
+t:"Её имя вертится у меня на языке, но я никак не могу его вспомнить."
+},
+{
+i:"My lips are sealed",
+m:"Могила; я никому не расскажу; это останется секретом.",
+e:"Don't worry. My lips are sealed. I won't tell anyone.",
+t:"Не волнуйся. Могила. Я никому не расскажу."
+},
+{
+i:"All ears",
+m:"Весь во внимании; внимательно слушать.",
+e:"You said you have some exciting news. I'm all ears!",
+t:"Ты сказал, что у тебя есть интересные новости. Я весь внимание!"
+},
+{
+i:"See eye to eye",
+m:"Быть одного мнения; соглашаться друг с другом.",
+e:"My brother and I don't always see eye to eye on politics.",
+t:"Мы с братом не всегда сходимся во взглядах на политику."
+},
+{
+i:"Keep an eye on",
+m:"Присматривать за кем-то или чем-то; следить.",
+e:"Could you keep an eye on my bag while I get a coffee?",
+t:"Можешь присмотреть за моей сумкой, пока я возьму кофе?"
+},
+{
+i:"Two-faced",
+m:"Двуличный; лицемерный; говорящий одно в лицо и другое за спиной.",
+e:"I don't trust him because he's so two-faced.",
+t:"Я ему не доверяю, потому что он такой двуличный."
+},
+{
+i:"A sweet tooth",
+m:"Любовь к сладкому; сладкоежка.",
+e:"I've always had a sweet tooth, especially when it comes to chocolate.",
+t:"Я всегда был(а) сладкоежкой, особенно когда дело касается шоколада."
+},
+{
+i:"Give someone a hand",
+m:"Помочь кому-то; оказать помощь.",
+e:"Could you give me a hand with these boxes?",
+t:"Не мог бы ты помочь мне с этими коробками?"
+},
+{
+i:"Cross your fingers",
+m:"Держать кулачки; надеяться на удачу.",
+e:"I'm waiting for my exam results. Cross your fingers for me!",
+t:"Я жду результаты экзамена. Держи за меня кулачки!"
+}
+];
+
+const second = [
+{
+i:"Elbow room",
+m:"Свободное пространство; место, чтобы свободно двигаться.",
+e:"The train was so crowded that we barely had any elbow room.",
+t:"Поезд был настолько переполнен, что нам едва хватало места."
+},
+{
+i:"Go behind someone's back",
+m:"Действовать за чьей-то спиной, не ставя человека в известность.",
+e:"She went behind my back and told the manager about my mistake.",
+t:"Она за моей спиной рассказала менеджеру о моей ошибке."
+},
+{
+i:"Stick your neck out",
+m:"Рисковать; подставлять себя; брать на себя риск ради кого-то.",
+e:"I'm sticking my neck out by recommending him for this position.",
+t:"Я рискую своей репутацией, рекомендуя его на эту должность."
+},
+{
+i:"Give someone the cold shoulder",
+m:"Демонстративно игнорировать кого-то; холодно относиться.",
+e:"Ever since the argument, she's been giving me the cold shoulder.",
+t:"С тех пор как мы поссорились, она демонстративно меня игнорирует."
+},
+{
+i:"Get something off your chest",
+m:"Выговориться; поделиться тем, что давно беспокоит.",
+e:"I need to get something off my chest. I've been unhappy at work.",
+t:"Мне нужно выговориться. Я несчастлив(а) на работе."
+},
+{
+i:"Head over heels (in love)",
+m:"Быть безумно влюблённым; по уши влюбиться.",
+e:"They're head over heels in love with each other.",
+t:"Они безумно влюблены друг в друга."
+},
+{
+i:"Cry your heart out",
+m:"Горько плакать; выплакаться.",
+e:"She cried her heart out after watching the film.",
+t:"Она горько плакала после просмотра фильма."
+},
+{
+i:"Have butterflies in your stomach",
+m:"Сильно волноваться; испытывать трепетное волнение.",
+e:"I always have butterflies in my stomach before a presentation.",
+t:"Я всегда сильно волнуюсь перед презентацией."
+},
+{
+i:"A gut feeling",
+m:"Интуитивное чувство; внутреннее чутьё.",
+e:"I have a gut feeling that something isn't right.",
+t:"У меня интуитивное ощущение, что что-то не так."
+},
+{
+i:"Get cold feet",
+m:"Струсить в последний момент; испугаться перед важным событием.",
+e:"He got cold feet just before the wedding.",
+t:"Он струсил прямо перед свадьбой."
+},
+{
+i:"Pull someone's leg",
+m:"Подшучивать над кем-то; разыгрывать кого-то.",
+e:"Relax! I'm just pulling your leg.",
+t:"Расслабься! Я просто тебя разыгрываю."
+},
+{
+i:"Be on your toes",
+m:"Быть начеку; быть внимательным и готовым быстро реагировать.",
+e:"Working in customer service keeps you on your toes.",
+t:"Работа с клиентами заставляет тебя всегда быть начеку."
+}
+];
+
+const all=[...first,...second];
+
+let cardPositions={1:0,2:0};
+let cardFlipped={1:false,2:false};
+
+function showPanel(id,btn){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderCard(part){
+const arr=part===1?first:second;
+const idx=cardPositions[part];
+const d=arr[idx];
+const flipped=cardFlipped[part];
+
+document.getElementById('idiom'+part).textContent=d.i;
+document.getElementById('meaning'+part).textContent=d.m;
+document.getElementById('meaning'+part).style.display=flipped?'block':'none';
+document.getElementById('example'+part).style.display=flipped?'block':'none';
+document.getElementById('example'+part).innerHTML=flipped?
+`<div><b>${d.e}</b></div><div class="translation">${d.t}</div>`:'';
+document.getElementById('hint'+part).textContent=flipped?'CLICK TO HIDE':'CLICK TO REVEAL';
+document.getElementById('counter'+part).textContent=`Card ${idx+1} of ${arr.length}`;
+document.getElementById('progress'+part).style.width=((idx+1)/arr.length*100)+'%';
+}
+function flip(part){cardFlipped[part]=!cardFlipped[part];renderCard(part)}
+function moveCard(part,dir){
+const arr=part===1?first:second;
+cardPositions[part]=(cardPositions[part]+dir+arr.length)%arr.length;
+cardFlipped[part]=false;renderCard(part);
+}
+
+// QUIZ 1
+let quiz1=[],quiz1Index=0,quiz1Score=0,quiz1Answered=false;
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function restartQuiz(part){
+if(part===1){quiz1=shuffle(first);quiz1Index=0;quiz1Score=0;renderQuiz1()}
+}
+function renderQuiz1(){
+if(quiz1Index>=quiz1.length){
+document.getElementById('q1question').textContent='Well done!';
+document.getElementById('q1options').innerHTML='';
+document.getElementById('q1feedback').innerHTML=`<div class="result">Your score: ${quiz1Score} / ${quiz1.length}</div>`;
+document.getElementById('q1counter').textContent='Completed';
+return;
+}
+quiz1Answered=false;
+const d=quiz1[quiz1Index];
+document.getElementById('q1counter').textContent=`Question ${quiz1Index+1} of ${quiz1.length}`;
+document.getElementById('q1question').textContent=d.m;
+document.getElementById('q1feedback').innerHTML='';
+const choices=shuffle([d,...shuffle(first.filter(x=>x!==d)).slice(0,3)]);
+document.getElementById('q1options').innerHTML='';
+choices.forEach(x=>{
+const b=document.createElement('button');b.className='option';b.textContent=x.i;
+b.onclick=()=>{
+if(quiz1Answered)return;quiz1Answered=true;
+document.querySelectorAll('#q1options button').forEach(z=>z.disabled=true);
+if(x===d){b.classList.add('correct');quiz1Score++;document.getElementById('q1feedback').innerHTML='<div class="feedback good">Correct! ✓</div>'}
+else{b.classList.add('wrong');document.getElementById('q1feedback').innerHTML=`<div class="feedback bad">Correct answer: ${d.i}</div>`}
+};
+document.getElementById('q1options').appendChild(b);
+});
+}
+function nextQuestion(part){if(part===1){quiz1Index++;renderQuiz1()}}
+
+// MATCHING SECOND SET
+let matchSelected=null,matchDone=new Set(),matchPairs=[];
+function initMatching(){
+matchSelected=null;matchDone.clear();
+matchPairs=shuffle(second.map((d,i)=>({i,meaning:d.m})));
+const left=document.getElementById('matchLeft');
+const right=document.getElementById('matchRight');
+left.innerHTML='';right.innerHTML='';
+second.forEach((d,i)=>{
+const b=document.createElement('button');
+b.className='match-item';b.textContent=d.i;b.dataset.id=i;
+b.onclick=()=>selectMatch(i,b);
+left.appendChild(b);
+});
+matchPairs.forEach(x=>{
+const b=document.createElement('button');
+b.className='match-item';b.textContent=x.meaning;b.dataset.id=x.i;
+b.onclick=()=>selectMeaning(x.i,b);
+right.appendChild(b);
+});
+document.getElementById('matchFeedback').innerHTML='';
+}
+function selectMatch(i,b){
+if(matchDone.has(i))return;
+matchSelected=i;
+document.querySelectorAll('#matchLeft button').forEach(x=>x.classList.remove('selected'));
+b.classList.add('selected');
+}
+function selectMeaning(i,b){
+if(matchSelected===null)return;
+if(matchDone.has(i))return;
+if(matchSelected===i){
+matchDone.add(i);
+document.querySelector(`#matchLeft [data-id="${i}"]`).classList.add('done');
+b.classList.add('done');
+document.querySelectorAll('#matchLeft button').forEach(x=>x.classList.remove('selected'));
+document.getElementById('matchFeedback').innerHTML=`<div class="feedback good">${matchDone.size} / ${second.length} matched</div>`;
+if(matchDone.size===second.length)document.getElementById('matchFeedback').innerHTML='<div class="feedback good">Excellent! All pairs matched! 🎉</div>';
+}else{
+document.getElementById('matchFeedback').innerHTML='<div class="feedback bad">Not quite. Try again!</div>';
+}
+matchSelected=null;
+}
+
+// EXTRA 1 — situation
+const situationQuestions=[
+["You want to ask an experienced colleague for advice about a difficult project.","Pick someone's brain"],
+["Your friend is distracted and keeps daydreaming during the meeting.","Have your head in the clouds"],
+["You almost remember the name of a film, but cannot say it.","On the tip of my tongue"],
+["Someone tells you a secret and you promise not to share it.","My lips are sealed"],
+["Your friend says they have some exciting news, and you are ready to listen.","All ears"],
+["You and your colleague have completely different opinions.","See eye to eye"],
+["You are asked to watch someone's dog while they are away.","Keep an eye on"],
+["A person is friendly to you but says unpleasant things about you to others.","Two-faced"],
+["Someone loves cakes, sweets and chocolate.","A sweet tooth"],
+["Your colleague needs help carrying some heavy boxes.","Give someone a hand"],
+["Your friend has an important exam tomorrow.","Cross your fingers"],
+["The office is so crowded that nobody has space to move.","Elbow room"],
+["A colleague makes a decision without telling the person concerned.","Go behind someone's back"],
+["You defend a colleague even though it might cause problems for you.","Stick your neck out"],
+["Someone refuses to speak to you after an argument.","Give someone the cold shoulder"],
+["You have been keeping a problem to yourself and need to talk about it.","Get something off your chest"],
+["Someone has fallen deeply in love.","Head over heels (in love)"],
+["A person is extremely upset and cries for a long time.","Cry your heart out"],
+["You feel nervous before going on stage.","Have butterflies in your stomach"],
+["You cannot explain it, but you feel that something is wrong.","A gut feeling"],
+["Someone suddenly becomes frightened just before doing something important.","Get cold feet"],
+["Your friend says you have won a free holiday, but it is a joke.","Pull someone's leg"],
+["You need to stay alert because the situation can change quickly.","Be on your toes"]
+];
+function buildExtra1(){
+const root=document.getElementById('extra1');root.innerHTML='';
+shuffle(situationQuestions).forEach((q,i)=>{
+const div=document.createElement('div');div.className='task-card';
+const select=document.createElement('select');
+select.innerHTML='<option value="">Choose an idiom...</option>'+all.map(x=>`<option>${x.i}</option>`).join('');
+select.dataset.answer=q[1];
+div.innerHTML=`<strong>${i+1}.</strong> ${q[0]}`;
+div.appendChild(select);root.appendChild(div);
+});
+}
+function checkExtra1(){
+let selects=[...document.querySelectorAll('#extra1 select')],score=0;
+selects.forEach(s=>{
+s.style.borderColor=s.value===s.dataset.answer?'#64a77b':'#d77884';
+if(s.value===s.dataset.answer)score++;
+});
+document.getElementById('extra1feedback').innerHTML=`<div class="feedback ${score===selects.length?'good':'neutral'}">Correct: ${score} / ${selects.length}</div>`;
+}
+
+// EXTRA 2 — gap fill
+const gaps=[
+["I can't remember her surname. It's ____________________.","on the tip of my tongue"],
+["Don't worry, I won't tell anybody. ____________________.","My lips are sealed"],
+["Could you ____________________ while I answer the phone?","keep an eye on"],
+["I think he's joking. He's just ____________________.","pulling my leg"],
+["I need to talk to someone and ____________________.","get something off my chest"],
+["She was so nervous before the performance that she ____________________.","had butterflies in her stomach"],
+["He didn't tell me about the meeting. He ____________________.","went behind my back"],
+["I don't agree with my manager, so we don't always ____________________.","see eye to eye"],
+["I have a ____________________ that we should wait.","gut feeling"],
+["She ____________________ before the wedding and cancelled everything.","got cold feet"],
+["He is always daydreaming. He ____________________.","has his head in the clouds"],
+["You need to ____________________ if you want to succeed in this job.","be on your toes"]
+];
+function buildGaps(){
+document.getElementById('gapBank').innerHTML=shuffle(gaps.map(x=>x[1])).map(x=>`<span>${x}</span>`).join('');
+document.getElementById('gapTasks').innerHTML=gaps.map((x,i)=>`
+<div class="task-card">${i+1}. ${x[0]}
+<input data-answer="${x[1]}" placeholder="Type the idiom here...">
+</div>`).join('');
+}
+function checkGaps(){
+const inputs=[...document.querySelectorAll('#gapTasks input')];let score=0;
+inputs.forEach(x=>{
+const ok=x.value.trim().toLowerCase().replace(/[.!?]/g,'')===x.dataset.answer.toLowerCase();
+x.style.borderColor=ok?'#64a77b':'#d77884';if(ok)score++;
+});
+document.getElementById('gapFeedback').innerHTML=`<div class="feedback neutral">Correct: ${score} / ${inputs.length}</div>`;
+}
+
+// EXTRA 3 — match context
+const situationMatch=[
+["You are worried before your first job interview.","Have butterflies in your stomach"],
+["You want to help your friend with a difficult task.","Give someone a hand"],
+["You have a secret and promise not to reveal it.","My lips are sealed"],
+["You feel that a decision is wrong, although you have no proof.","A gut feeling"],
+["You need to ask your teacher for advice.","Pick someone's brain"],
+["You are so in love that you think about your partner all day.","Head over heels (in love)"],
+["You ignore someone because you are angry with them.","Give someone the cold shoulder"],
+["You support someone by taking a personal risk.","Stick your neck out"]
+];
+function buildExtra3(){
+document.getElementById('extra3').innerHTML=shuffle(situationMatch).map((x,i)=>`
+<div class="task-card">${i+1}. ${x[0]}
+<select data-answer="${x[1]}">
+<option value="">Choose...</option>${all.map(d=>`<option>${d.i}</option>`).join('')}
+</select></div>`).join('');
+}
+function checkExtra3(){
+let inputs=[...document.querySelectorAll('#extra3 select')],score=0;
+inputs.forEach(x=>{let ok=x.value===x.dataset.answer;x.style.borderColor=ok?'#64a77b':'#d77884';if(ok)score++});
+document.getElementById('extra3feedback').innerHTML=`<div class="feedback neutral">Correct: ${score} / ${inputs.length}</div>`;
+}
+
+// EXTRA 4 — correct mistakes
+const corrections=[
+{bad:"I'm all eyes. Tell me what happened.",good:"I'm all ears. Tell me what happened.",answer:"All ears"},
+{bad:"She has a sugar tooth.",good:"She has a sweet tooth.",answer:"A sweet tooth"},
+{bad:"He gave me the cold nose.",good:"He gave me the cold shoulder.",answer:"Give someone the cold shoulder"},
+{bad:"I have a feeling in my stomach.",good:"I have butterflies in my stomach.",answer:"Have butterflies in your stomach"},
+{bad:"Don't worry, I will keep an eye at your dog.",good:"Don't worry, I will keep an eye on your dog.",answer:"Keep an eye on"},
+{bad:"He is over heels in love.",good:"He is head over heels in love.",answer:"Head over heels (in love)"}
+];
+function buildCorrections(){
+document.getElementById('correctionTasks').innerHTML=corrections.map((x,i)=>`
+<div class="task-card">${i+1}. <del>${x.bad}</del>
+<select data-answer="${x.answer}">
+<option value="">Choose the correct idiom...</option>${all.map(d=>`<option>${d.i}</option>`).join('')}
+</select>
+<div class="small">Correct sentence: <span style="display:none" class="correction">${x.good}</span></div>
+</div>`).join('');
+}
+function checkCorrections(){
+let inputs=[...document.querySelectorAll('#correctionTasks select')],score=0;
+inputs.forEach((x,i)=>{
+let ok=x.value===x.dataset.answer;x.style.borderColor=ok?'#64a77b':'#d77884';
+if(ok)score++;
+x.parentElement.querySelector('.correction').style.display='inline';
+});
+document.getElementById('correctionFeedback').innerHTML=`<div class="feedback neutral">Correct: ${score} / ${inputs.length}. Compare your answers with the corrected sentences above.</div>`;
+}
+
+// EXTRA 5 — writing
+const writingPrompts=[
+"Describe a time when you had butterflies in your stomach.",
+"When was the last time you had to stick your neck out for someone?",
+"Do you have a sweet tooth? Explain.",
+"Describe a situation when you needed to get something off your chest.",
+"Have you ever got cold feet before doing something important?"
+];
+function buildWriting(){
+document.getElementById('writingTasks').innerHTML=writingPrompts.map((p,i)=>`
+<div class="task-card"><strong>${i+1}.</strong> ${p}
+<textarea placeholder="Write your answer here..."></textarea></div>`).join('');
+}
+function saveWriting(){
+const texts=[...document.querySelectorAll('#writingTasks textarea')].map(x=>x.value);
+localStorage.setItem('idiomWriting',JSON.stringify(texts));
+document.getElementById('writingFeedback').innerHTML='<div class="feedback good">Your answers have been saved in this browser ✓</div>';
+}
+
+// INIT
+renderCard(1);
+renderCard(2);
+restartQuiz(1);
+initMatching();
+buildExtra1();
+buildGaps();
+buildExtra3();
+buildCorrections();
+buildWriting();
+
+const saved=JSON.parse(localStorage.getItem('idiomWriting')||'[]');
+document.querySelectorAll('#writingTasks textarea').forEach((x,i)=>{if(saved[i])x.value=saved[i]});
+</script>
+</body>
+</html>
